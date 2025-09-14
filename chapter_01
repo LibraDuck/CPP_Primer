@@ -1,0 +1,255 @@
+#include<stdio.h>
+
+int main()
+{
+	printf("Hello world!\n");
+	return 0;
+}
+#include<iostream>
+int main()
+{
+    std::cout << "Enter two numbers:" << std::endl;
+    int v1 = 0, v2 = 0;
+    std::cin >> v1 >> v2;
+    std::cout << "The sum of " << v1 << " and " << v2
+              << " is " << v1 + v2 << std::endl;
+    return 0;
+}
+/*
+{
+    std::cout << "Enter two numbers:" << std::endl;
+    int v1 = 0, v2 = 0;
+    std::cin >> v1 >> v2;
+    std::cout << "The sum of ";
+    std::cout << v1;
+    std::cout << " and ";
+    std::cout << v2;
+    std::cout << " is ";
+    std::cout << v1 + v2;
+    std::cout << std::endl;
+    return 0;
+}
+*/
+#include <iostream>
+
+int main()
+{
+    int sum = 0, val = 50;
+    // 只要vla的值小于等10，while循环就会持续执行
+    while (val <= 100) {
+        sum += val;
+        ++val;
+    } 
+    std::cout << "Sum of 50 to 100 inclusive is "
+              << sum << std::endl;
+    return 0;
+}
+#include <iostream>
+
+int main()
+{
+    int sum = 0;
+    for (int val = 1; val <= 10; ++val)
+    {
+        sum += val;
+    }
+    std::cout << "Sum of 1 to 10 inclusive is " << sum << std::endl;
+    return 0;
+}
+#include <iostream>
+
+int main()
+{
+    int val = 10;
+    while (val >= 0) {
+        std::cout << val << " ";
+        --val;
+    }
+
+    std::cout << std::endl;
+    return 0;
+}
+#include <iostream>
+
+int main()
+{
+    int sum = 0;
+    for (int i = -100; i <= 100; ++i)
+    {
+        sum += i;
+    }
+    std::cout << "The sum is " << sum << std::endl;
+}
+#include <iostream>
+
+int main()
+{
+    int sum = 0, value = 0;
+    // 当我们使用一个istream对象作为条件时，其效果是检测流的状态。如果流是有效的，
+    // 即流未遇到错误，那么检测成功。当遇到文件结束符（end-of-file），或遇到一个
+    // 无效输入时（例如读入的值不是一个整数），istream对象的状态会变为无效。处于
+    // 无效状态的istream对象会使条件变为假。
+    // windows中文件结束符为Ctrl+Z，linux中文件结束符为CTRL+D
+    while (std::cin >> value)
+    {
+        sum += value;
+    }
+    std::cout << "Sum is: " << sum << std::endl;    
+    return 0;
+}
+#include <iostream>
+
+int main()
+{
+    int currVal = 0, val = 0;
+    if (std::cin >> currVal) {
+        int cnt = 1;
+        while (std::cin >> val) {
+            if ( val == currVal)
+                ++cnt;
+            else {
+                std::cout << currVal << " occurs "
+                          << cnt << " times" << std::endl;
+                currVal = val;
+                cnt = 1;
+            }
+        }
+        std::cout << currVal << " occurs " << cnt << " times" << std::endl;
+    }
+    return 0;
+}
+#include <iostream>
+
+int main()
+{
+    int v1 = 0, v2 = 0;
+    std::cout << "Please enter two numbers: " << std::endl;
+    std::cin >> v1 >> v2;
+    if (v1 < v2) {
+        int temp = v1;
+        v1 = v2;
+        v2 = temp;
+    }
+    while (v1 >= v2) {
+        std::cout << v1 << " ";
+        --v1;
+    }
+    std::cout << std::endl;
+}
+#include <iostream>
+#include "../book_source/1/Sales_item.h"
+int main()
+{
+    Sales_item item1, item2;
+    std::cin >> item1 >> item2;
+    if (item1.isbn() == item2.isbn()) {
+        std::cout << item1 + item2 << std::endl;
+        return 0;
+    } else {
+        std::cerr << "Data must refer to same ISBN"
+                  << std::endl;
+        return -1;
+    }
+}
+#include <iostream>
+#include "../book_source/1/Sales_item.h"
+int main ()
+{
+    Sales_item book;
+    std::cin >> book;
+    std::cout << book << std::endl;
+    return 0;
+}
+#include <iostream>
+#include "../book_source/1/Sales_item.h"
+int main ()
+{
+    Sales_item item1, item2;
+    std::cin >> item1 >> item2;
+    std::cout << item1 + item2 << std::endl;
+    return 0;
+}
+#include <iostream>
+#include "../book_source/1/Sales_item.h"
+int main ()
+{
+    Sales_item item, totalItem;
+    while (std::cin >> item) {
+        totalItem += item;
+    }
+    std::cout << totalItem << std::endl;
+    return 0;
+}
+#include <iostream>
+#include "../book_source/1/Sales_item.h"
+int main()
+{
+    Sales_item total;
+    if (std::cin >> total) {
+        Sales_item trans;
+        while (std::cin >> trans) {
+            if (trans.isbn() == total.isbn()) {
+                total += trans;
+            } else {
+                std::cout << total << std::endl;
+                total = trans;
+            }
+        }
+        std::cout << total << std::endl;
+    } else {
+        std::cerr << "No data?!" << std::endl;
+        return -1;
+    }
+    return 0;
+}
+#include <iostream>
+#include "../book_source/1/Sales_item.h"
+
+int main()
+{
+    Sales_item currItem, item;
+    if (std::cin >> currItem) {
+        int cnt = 1;
+        while (std::cin >> item) {
+            if ( item.isbn() == currItem.isbn())
+                ++cnt;
+            else {
+                std::cout << currItem.isbn() << " has "
+                          << cnt << " records" << std::endl;
+                currItem= item;
+                cnt = 1;
+            }
+        }
+        std::cout << currItem.isbn() << " has " << cnt << " records" << std::endl;
+    }
+    return 0;
+}
+#include <iostream>
+
+int main()
+{
+    int value = 0, sum = 0;
+    while (std::cin >> value)
+    {
+        sum += value;
+    }
+    std::cout << "Sum is " << sum << std::endl;
+}
+total 72
+-rw-r--r--. 1 root root 5260 Sep 14 19:08 chapter_01_all.cpp
+-rw-r--r--. 1 root root   72 Sep 11 20:54 hello.c
+-rw-r--r--. 1 root root  558 Sep 12 19:04 p005_io.cpp
+-rw-r--r--. 1 root root  295 Sep 14 12:01 p010_while.cpp
+-rw-r--r--. 1 root root  208 Sep 14 12:19 p011_for.cpp
+-rw-r--r--. 1 root root  174 Sep 14 12:12 p011_practice_1.10.cpp
+-rw-r--r--. 1 root root  173 Sep 14 12:26 p012_practice_1.12.cpp
+-rw-r--r--. 1 root root  675 Sep 14 13:50 p013_1.4.3.cpp
+-rw-r--r--. 1 root root  513 Sep 14 14:20 p015_1.4.4_if.cpp
+-rw-r--r--. 1 root root  333 Sep 14 14:53 p016_practice_1.19.cpp
+-rw-r--r--. 1 root root  366 Sep 14 16:08 p020_1.5.2.cpp
+-rw-r--r--. 1 root root  170 Sep 14 15:45 p020_practice_1.20.cpp
+-rw-r--r--. 1 root root  197 Sep 14 15:51 p020_practice_1.21.cpp
+-rw-r--r--. 1 root root  228 Sep 14 15:58 p020_practice_1.22.cpp
+-rw-r--r--. 1 root root  534 Sep 14 16:46 p021_1.6.cpp
+-rw-r--r--. 1 root root  588 Sep 14 16:34 p021_practice_1.23.cpp
+-rw-r--r--. 1 root root  176 Sep 14 13:59 practice.cpp
